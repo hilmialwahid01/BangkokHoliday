@@ -1,0 +1,21 @@
+{
+  "name": "Bangkok 7D6N Holiday Planner & Wallet",
+  "short_name": "Bangkok Trip",
+  "description": "Mobile-friendly holiday planner, multi-currency budget tracker, and Credit Card & Cash wallet.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#0b6e6a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230b6e6a'/%3E%3Cpath d='M132 60l-51 30-27-9-12 7 25 20-13 26 9 3 15-13 23 17 8-5-5-27 35-32c2.4-3 2.4-6.6 0-9s-6-2.4-9 0z' fill='%23fff'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230b6e6a'/%3E%3Cpath d='M352 160l-136 80-72-24-32 19 67 53-35 69 24 8 40-35 61 45 21-13-13-72 93-85c6-8 6-18 0-24s-16-6-24 0z' fill='%23fff'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

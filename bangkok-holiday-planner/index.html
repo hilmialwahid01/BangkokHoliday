@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bangkok 7D6N — Mobile Holiday Planner & Budget Tracker</title>
+  <meta name="description" content="Mobile-first holiday planner and multi-currency budget tracker locked to a consistent phone aspect ratio." />
+  <meta name="theme-color" content="#0b6e6a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bangkok Trip" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6a'/%3E%3Cpath d='M22 10l-8.5 5-4.5-1.5-2 1.2 4.2 3.3L9 21.5l1.5.5 2.5-2.2 3.8 2.8 1.4-.9-.8-4.4L23.5 11.5c.4-.5.4-1.1 0-1.5s-1-.4-1.5 0z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <div class="phone-frame" id="phone-frame">
+      <!-- Sticky Mobile Topbar -->
+      <header class="mobile-topbar">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Bangkok 7D6N</div>
+            <div class="brand-sub">
+              <span class="sync-dot"></span>
+              <span id="topbar-sync-text">Dec 9–16, 2027</span>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="curr-pill" id="mobile-curr-toggle" title="Switch currency">IDR</button>
+          <button type="button" class="icon-btn" id="btn-open-settings" aria-label="Currency rate and export settings" title="Settings & Rate">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable App Viewport -->
+      <div class="phone-scroll" id="phone-scroll">
+        <main class="main-content" id="app-root" aria-live="polite"></main>
+      </div>
+
+      <!-- Floating Mobile Bottom Navigation -->
+      <div class="bottom-nav-wrap">
+        <nav class="bottom-nav" aria-label="Mobile navigation">
+          <button type="button" class="bottom-nav-btn active" data-tab="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Home</span>
+          </button>
+          <button type="button" class="bottom-nav-btn" data-tab="itinerary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Plan</span>
+          </button>
+          <button type="button" class="bottom-nav-btn" data-tab="budget">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+            <span>Budget</span>
+          </button>
+          <button type="button" class="bottom-nav-btn" data-tab="wallet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Wallet</span>
+          </button>
+          <button type="button" class="bottom-nav-btn" data-tab="checklist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Lists</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Sheet: Add / Edit Expense -->
+      <div class="modal-backdrop" id="expense-modal" role="dialog" aria-modal="true" aria-labelledby="expense-modal-title">
+        <div class="sheet">
+          <div class="sheet-grab" aria-hidden="true"></div>
+          <div class="modal-head">
+            <h3 class="modal-title" id="expense-modal-title">Add Expense</h3>
+            <button class="btn-ghost btn-sm" type="button" data-close-modal="expense-modal" aria-label="Close">✕</button>
+          </div>
+          <form id="expense-form">
+            <input type="hidden" id="exp-id" />
+            <div class="form-grid">
+              <div class="form-group full">
+                <label class="form-label" for="exp-item">Item / Description</label>
+                <input class="input" id="exp-item" required placeholder="e.g., Dinner at Yaowarat" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exp-day">Day</label>
+                <select class="select" id="exp-day"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exp-category">Category</label>
+                <select class="select" id="exp-category"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exp-currency">Currency</label>
+                <select class="select" id="exp-currency">
+                  <option value="THB">THB (฿)</option>
+                  <option value="IDR">IDR (Rp)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exp-status">Status</label>
+                <select class="select" id="exp-status">
+                  <option value="Pending">Pending</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Free">Free</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exp-planned">Planned</label>
+                <input class="input mono" id="exp-planned" type="number" step="0.01" min="0" value="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exp-actual">Actual</label>
+                <input class="input mono" id="exp-actual" type="number" step="0.01" min="0" value="0" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="exp-method">Payment Account</label>
+                <select class="select" id="exp-method">
+                  <option value="Credit Card">💳 Credit Card</option>
+                  <option value="Cash">💵 Cash</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="exp-notes">Notes</label>
+                <input class="input" id="exp-notes" placeholder="Optional booking note or detail" />
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button class="btn btn-danger-ghost" type="button" id="btn-delete-expense" style="margin-right:auto; display:none;">Delete</button>
+              <button class="btn btn-secondary" type="button" data-close-modal="expense-modal">Cancel</button>
+              <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Sheet: Add Activity -->
+      <div class="modal-backdrop" id="activity-modal" role="dialog" aria-modal="true" aria-labelledby="activity-modal-title">
+        <div class="sheet">
+          <div class="sheet-grab" aria-hidden="true"></div>
+          <div class="modal-head">
+            <h3 class="modal-title" id="activity-modal-title">Add Activity</h3>
+            <button class="btn-ghost btn-sm" type="button" data-close-modal="activity-modal" aria-label="Close">✕</button>
+          </div>
+          <form id="activity-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="act-day">Day</label>
+                <select class="select" id="act-day"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="act-time">Time Slot</label>
+                <input class="input mono" id="act-time" required placeholder="e.g., 14.30" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="act-name">Activity Name</label>
+                <input class="input" id="act-name" required placeholder="e.g., Afternoon Coffee Break" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="act-loc">Location</label>
+                <input class="input" id="act-loc" placeholder="e.g., Siam Paragon" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="act-notes">Notes</label>
+                <input class="input" id="act-notes" placeholder="Address, booking info, or reminders" />
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button class="btn btn-secondary" type="button" data-close-modal="activity-modal">Cancel</button>
+              <button class="btn btn-primary" type="submit">Add</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Sheet: Settings, Currency Rate & Quick Export -->
+      <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+        <div class="sheet">
+          <div class="sheet-grab" aria-hidden="true"></div>
+          <div class="modal-head">
+            <h3 class="modal-title" id="settings-modal-title">Currency & Export</h3>
+            <button class="btn-ghost btn-sm" type="button" data-close-modal="settings-modal" aria-label="Close">✕</button>
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label">Base Display Currency</label>
+            <div class="currency-switch" role="group" aria-label="Base currency">
+              <button type="button" data-curr="IDR" class="curr-btn active">IDR (Rp)</button>
+              <button type="button" data-curr="THB" class="curr-btn">THB (฿)</button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label" for="settings-rate-input">Exchange Rate (1 THB in IDR)</label>
+            <div style="display:flex; gap:8px;">
+              <input id="settings-rate-input" class="input mono" type="number" step="0.01" min="1" />
+              <button type="button" class="btn btn-primary" id="btn-save-rate">Apply</button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label">Quick Export</label>
+            <div class="export-grid">
+              <button class="btn btn-secondary btn-sm" type="button" id="btn-sheet-export-budget">Budget CSV</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="btn-sheet-export-itin">Itinerary CSV</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="btn-sheet-export-json">JSON Backup</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="btn-sheet-import-json">Import JSON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Sheet: In-Page Confirmation (Sandbox Safe) -->
+      <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="sheet">
+          <div class="sheet-grab" aria-hidden="true"></div>
+          <div class="modal-head">
+            <h3 class="modal-title" id="confirm-modal-title">Confirm Action</h3>
+            <button class="btn-ghost btn-sm" type="button" data-close-modal="confirm-modal" aria-label="Close">✕</button>
+          </div>
+          <p id="confirm-modal-msg" style="font-size:0.86rem; color:var(--text-secondary); line-height:1.45;"></p>
+          <div class="modal-actions">
+            <button class="btn btn-secondary" type="button" id="btn-confirm-cancel">Cancel</button>
+            <button class="btn btn-danger" type="button" id="btn-confirm-ok">Confirm</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden file input for JSON import -->
+      <input type="file" id="import-json-input" accept=".json" style="display:none;" />
+
+      <!-- Toast inside Phone Frame -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
